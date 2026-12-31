@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أظرف التفوق</title>
+  <title>ظرف التفوق</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -12,17 +12,14 @@
   />
   <style>
     :root {
-      --bg: #f4f7fb;
-      --primary: #1e4e79;
-      --gold: #c9a227;
-      --envelope: #d9c3a3;
-      --envelope-dark: #c4ab87;
-      --paper: #fffdf8;
-      --ink: #1f2933;
-      --text-color: #1f2933;
+      --bg: #f6efe9;
+      --envelope: #c89b6e;
+      --envelope-dark: #a97a4f;
+      --paper: #fffdf9;
+      --ink: #2f241d;
+      --accent: #8d4b3a;
+      --text-color: #2f241d;
       --font-family: "Cairo", system-ui, sans-serif;
-      --card: #ffffff;
-      --border: #dce4ee;
     }
 
     * { box-sizing: border-box; }
@@ -30,51 +27,38 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #ffffff, var(--bg));
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #fdf8f4, var(--bg));
       font-family: var(--font-family);
       color: var(--ink);
       padding: 24px 16px 48px;
     }
 
     .app {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: grid;
-      gap: 24px;
+      width: min(520px, 100%);
+      text-align: center;
     }
 
-    header { text-align: center; }
-    header h1 { margin: 0 0 6px; color: var(--primary); font-size: 1.75rem; }
-    header p { margin: 0; color: #5b6770; font-size: 0.96rem; }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(310px, 450px) 1fr;
-      gap: 22px;
-      align-items: start;
+    .top-title {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 1.55rem;
     }
 
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
+    .hint {
+      margin: 0 0 22px;
+      font-size: 0.95rem;
+      color: #6b5547;
     }
 
-    .stage, .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 12px 30px rgba(30, 78, 121, 0.07);
-    }
-
-    .stage { text-align: center; position: relative; overflow: hidden; }
-
+    /* شكل الظرف الأول البسيط والأنيق */
     .envelope-wrap {
       position: relative;
       width: 100%;
       height: 300px;
       cursor: pointer;
-      perspective: 1100px;
-      margin-top: 8px;
+      perspective: 1000px;
       font-family: var(--font-family);
     }
 
@@ -83,15 +67,15 @@
       width: 100%;
       height: 100%;
       background: var(--envelope);
-      border-radius: 16px;
-      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(47, 36, 29, 0.16);
       overflow: hidden;
     }
 
     .flap {
       position: absolute;
       inset: 0 0 auto 0;
-      height: 60%;
+      height: 62%;
       background: var(--envelope-dark);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
@@ -103,8 +87,8 @@
       position: absolute;
       inset: auto 0 0 0;
       height: 66%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), var(--envelope));
-      clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--envelope) 86%, #ffffff), var(--envelope));
+      clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
       z-index: 2;
     }
 
@@ -113,36 +97,36 @@
       top: 46%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      background: var(--gold);
+      background: var(--accent);
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 1.45rem;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+      font-size: 1.4rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
       z-index: 4;
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .letter {
       position: absolute;
-      left: 5%;
-      right: 5%;
+      left: 6%;
+      right: 6%;
       bottom: 8%;
       height: 82%;
       background: var(--paper);
-      border: 2px solid color-mix(in srgb, var(--gold) 55%, #ffffff);
-      border-radius: 12px;
-      padding: 18px 16px;
+      border-radius: 10px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
       transform: translateY(58%);
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
       z-index: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 7px;
+      gap: 9px;
       color: var(--text-color);
       font-family: var(--font-family);
     }
@@ -152,293 +136,249 @@
       margin: 0 auto;
       padding: 3px 12px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--gold) 18%, transparent);
-      color: var(--primary);
-      font-size: 0.8rem;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
-    .letter h2 { margin: 0; font-size: 1.28rem; color: var(--primary); }
-    .letter p { margin: 0; font-size: 0.96rem; line-height: 1.75; color: var(--text-color); }
-    .signature { font-size: 0.88rem; color: var(--text-color); opacity: 0.85; font-weight: 600; }
+    .letter h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--accent);
+    }
 
-    .envelope-wrap.open .flap { transform: rotateX(180deg); z-index: 0; }
-    .envelope-wrap.open .seal { opacity: 0; transform: translate(-50%, -50%) scale(0.7); pointer-events: none; }
-    .envelope-wrap.open .letter { transform: translateY(-28%); height: 118%; z-index: 5; }
+    .letter p {
+      margin: 0;
+      line-height: 1.8;
+      font-size: 1rem;
+      color: var(--text-color);
+    }
 
-    .panel { display: grid; gap: 16px; }
-    .section-title { margin: 0; font-size: 1.08rem; color: var(--primary); }
+    .signature {
+      font-size: 0.9rem;
+      color: var(--text-color);
+      opacity: 0.85;
+      font-weight: 700;
+    }
 
-    .themes {
+    .envelope-wrap.open .flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope-wrap.open .seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+      pointer-events: none;
+    }
+
+    .envelope-wrap.open .letter {
+      transform: translateY(-28%);
+      height: 118%;
+      z-index: 5;
+    }
+
+    .actions {
+      margin-top: 22px;
       display: flex;
+      justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .theme-chip {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: #1e293b;
+    button, a.btn {
+      border: 0;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
+      padding: 10px 16px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      text-decoration: none;
       font-family: inherit;
     }
 
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      display: inline-block;
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: #eaded3; color: #3d2c22; }
+
+    .panel {
+      margin-top: 20px;
+      background: #fff;
+      border: 1px solid #e6d7ca;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: right;
+      display: none;
+      gap: 12px;
     }
 
-    .form-grid {
+    .panel.show { display: grid; }
+
+    .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    @media (max-width: 560px) {
-      .form-grid { grid-template-columns: 1fr; }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
     }
 
     label {
       display: grid;
       gap: 4px;
       font-size: 0.84rem;
-      color: #3e4c59;
+      color: #5b4639;
       font-weight: 600;
     }
 
     input, textarea, select {
       width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 9px;
+      padding: 8px 10px;
+      border: 1px solid #d5c5b8;
+      border-radius: 8px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: #fff;
     }
 
     input[type="color"] {
-      padding: 3px;
-      height: 40px;
+      padding: 2px;
+      height: 38px;
       cursor: pointer;
     }
 
     .full { grid-column: 1 / -1; }
 
-    .actions {
-      display: flex;
+    .student-list {
+      display: grid;
       gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 14px;
+      margin-top: 6px;
     }
 
-    button, a.btn {
-      border: 0;
-      border-radius: 999px;
-      padding: 9px 15px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: inherit;
-    }
-
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-soft { background: #e8eef5; color: var(--primary); }
-    .btn-danger { background: #fee2e2; color: #991b1b; }
-
-    .list { display: grid; gap: 10px; }
-
-    .student-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+    .student-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      background: #fafbfd;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #faf5f0;
+      border: 1px solid #eaded3;
+      font-size: 0.88rem;
     }
 
-    .student-item.active { border-color: var(--primary); background: #f0f6fc; }
-    .student-meta strong { display: block; color: var(--primary); }
-    .student-meta span { font-size: 0.82rem; color: #5b6770; }
-    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-    .status { font-size: 0.85rem; color: #0f766e; min-height: 20px; text-align: center; margin-top: 8px; }
-
-    .confetti-piece {
-      position: fixed;
-      top: -12px;
-      width: 10px;
-      height: 14px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 999;
-      animation: fall linear forwards;
+    .status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #166534;
+      min-height: 20px;
     }
 
-    @keyframes fall {
-      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
-    }
-
-    body.student-mode .panel,
-    body.student-mode #teacherActions { display: none; }
-    body.student-mode .layout { grid-template-columns: minmax(310px, 500px); justify-content: center; }
+    body.student-mode .teacher-only { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>أظرف التفوق</h1>
-      <p id="subtitle">إدارة الأظرف وتخصيص الشكل والخط وإرسال رابط مخصص لكل طالبة</p>
-    </header>
+  <main class="app">
+    <h1 class="top-title">ظرف التفوق</h1>
+    <p class="hint" id="subtitle">اضغطي على الظرف لفتح الرسالة</p>
 
-    <div class="layout">
-      <section class="stage">
-        <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="افتح ظرف التفوق">
-          <div class="envelope">
-            <div class="flap"></div>
-            <div class="letter">
-              <span class="badge" id="vSubject">تهنئة تفوق</span>
-              <h2 id="vName">الطالبة المتميزة</h2>
-              <p id="vMsg">مبارك تفوقكِ واجتهادكِ الرائع!</p>
-              <div class="signature" id="vTeacher">معلمتكِ المحبة</div>
-            </div>
-            <div class="pocket"></div>
-            <div class="seal" id="vSeal">★</div>
-          </div>
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="افتح الظرف">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+          <span class="badge" id="vSubject">تهنئة تفوق</span>
+          <h2 id="vName">الطالبة المتميزة</h2>
+          <p id="vMsg">مبارك تفوقكِ واجتهادكِ الرائع، فخورة بكِ دائمًا وإلى مزيد من النجاح والتألق!</p>
+          <div class="signature" id="vTeacher">معلمتكِ المحبة</div>
         </div>
-
-        <div class="actions">
-          <button type="button" class="btn-primary" id="toggleBtn">فتح / إغلاق الظرف</button>
-        </div>
-        <div class="actions" id="teacherActions">
-          <button type="button" class="btn-soft" id="copyStudentLink">نسخ رابط الطالبة</button>
-          <a class="btn btn-gold" id="waLink" target="_blank" rel="noopener">إرسال واتساب</a>
-          <a class="btn btn-soft" id="mailLink">إرسال بريد</a>
-        </div>
-        <div class="status" id="status"></div>
-      </section>
-
-      <section class="panel">
-        <h2 class="section-title">تخصيص شكل الظرف والخط</h2>
-        <div class="themes" id="themesBar"></div>
-
-        <div class="form-grid">
-          <label>نوع الخط العربي
-            <select id="styleFont">
-              <option value='"Cairo", system-ui, sans-serif'>Cairo (عصري واضح)</option>
-              <option value='"Tajawal", system-ui, sans-serif'>Tajawal (ناعم ومرتب)</option>
-              <option value='"Amiri", serif'>Amiri (كلاسيكي فاخر)</option>
-              <option value='"Noto Naskh Arabic", serif'>Noto Naskh Arabic (نسخ رسمي)</option>
-              <option value='"Readex Pro", system-ui, sans-serif'>Readex Pro (حديث)</option>
-              <option value='"Aref Ruqaa", serif'>Aref Ruqaa (رقعة فني)</option>
-            </select>
-          </label>
-          <label>أيقونة الختم
-            <select id="styleSeal">
-              <option value="★">★ نجمة</option>
-              <option value="🎓">🎓 تخرج</option>
-              <option value="👑">👑 تاج</option>
-              <option value="🏅">🏅 وسام</option>
-              <option value="♥">♥ قلب</option>
-              <option value="🌸">🌸 وردة</option>
-            </select>
-          </label>
-          <label>لون خط الرسالة
-            <input type="color" id="styleTextColor" value="#1f2933" />
-          </label>
-          <label>لون الظرف
-            <input type="color" id="styleEnvelope" value="#d9c3a3" />
-          </label>
-          <label>لون الختم
-            <input type="color" id="styleSealColor" value="#c9a227" />
-          </label>
-          <label>لون الهوية الرئيسي
-            <input type="color" id="stylePrimary" value="#1e4e79" />
-          </label>
-        </div>
-
-        <hr style="border:0;border-top:1px solid var(--border);margin:2px 0;" />
-
-        <h2 class="section-title">إضافة / تحديث ظرف طالبة</h2>
-        <form id="studentForm" class="form-grid">
-          <label>اسم الطالبة
-            <input type="text" id="fName" required placeholder="سارة أحمد" />
-          </label>
-          <label>المادة / التميز
-            <input type="text" id="fSubject" value="تفوق وتميز" />
-          </label>
-          <label>رقم الجوال (واتساب)
-            <input type="text" id="fPhone" placeholder="9665xxxxxxxx" />
-          </label>
-          <label>البريد الإلكتروني
-            <input type="email" id="fEmail" placeholder="parent@example.com" />
-          </label>
-          <label class="full">توقيع المعلمة / المدرسة
-            <input type="text" id="fTeacher" value="معلمتكِ المحبة" />
-          </label>
-          <label class="full">رسالة التهنئة
-            <textarea id="fMsg" rows="2">فخورة بتفوقكِ واجتهادكِ، وإلى مزيد من النجاح بإذن الله.</textarea>
-          </label>
-          <div class="full" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" class="btn-primary">حفظ الظرف</button>
-            <button type="button" class="btn-soft" id="resetFormBtn">تفريغ الحقول</button>
-          </div>
-        </form>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <strong>قائمة الطالبات (<span id="count">0</span>)</strong>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn-soft" id="exportBtn">تصدير JSON</button>
-            <button type="button" class="btn-soft" id="sampleBtn">إضافة أمثلة</button>
-          </div>
-        </div>
-        <div class="list" id="studentsList"></div>
-      </section>
+        <div class="pocket"></div>
+        <div class="seal" id="vSeal">♥</div>
+      </div>
     </div>
-  </div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" id="toggleBtn">فتح / إغلاق الظرف</button>
+      <button type="button" class="btn-soft teacher-only" id="panelBtn">تعديل الشكل والطالبات</button>
+      <button type="button" class="btn-soft teacher-only" id="copyBtn">نسخ رابط الطالبة</button>
+      <a class="btn btn-soft teacher-only" id="waLink" target="_blank" rel="noopener">واتساب</a>
+      <a class="btn btn-soft teacher-only" id="mailLink">بريد</a>
+    </div>
+    <div class="status" id="status"></div>
+
+    <section class="panel teacher-only" id="panel">
+      <div class="grid">
+        <label>نوع الخط العربي
+          <select id="styleFont">
+            <option value='"Cairo", system-ui, sans-serif'>Cairo (واضح وعصري)</option>
+            <option value='"Tajawal", system-ui, sans-serif'>Tajawal (ناعم)</option>
+            <option value='"Amiri", serif'>Amiri (كلاسيكي)</option>
+            <option value='"Noto Naskh Arabic", serif'>Noto Naskh Arabic (نسخ)</option>
+            <option value='"Readex Pro", system-ui, sans-serif'>Readex Pro (حديث)</option>
+            <option value='"Aref Ruqaa", serif'>Aref Ruqaa (رقعة)</option>
+          </select>
+        </label>
+        <label>شكل الختم
+          <select id="styleSeal">
+            <option value="♥">♥ قلب</option>
+            <option value="★">★ نجمة</option>
+            <option value="🎓">🎓 تخرج</option>
+            <option value="👑">👑 تاج</option>
+            <option value="🌸">🌸 وردة</option>
+          </select>
+        </label>
+        <label>لون خط الرسالة
+          <input type="color" id="styleTextColor" value="#2f241d" />
+        </label>
+        <label>لون الظرف
+          <input type="color" id="styleEnvelope" value="#c89b6e" />
+        </label>
+        <label>لون الختم والعنوان
+          <input type="color" id="styleAccent" value="#8d4b3a" />
+        </label>
+        <label>اسم الطالبة
+          <input type="text" id="fName" placeholder="مثال: سارة أحمد" />
+        </label>
+        <label>العنوان / المادة
+          <input type="text" id="fSubject" value="تهنئة تفوق" />
+        </label>
+        <label>توقيع المعلمة
+          <input type="text" id="fTeacher" value="معلمتكِ المحبة" />
+        </label>
+        <label>رقم الجوال (واتساب)
+          <input type="text" id="fPhone" placeholder="9665xxxxxxxx" />
+        </label>
+        <label>البريد الإلكتروني
+          <input type="email" id="fEmail" placeholder="parent@example.com" />
+        </label>
+        <label class="full">رسالة التهنئة
+          <textarea id="fMsg" rows="3">مبارك تفوقكِ واجتهادكِ الرائع، فخورة بكِ دائمًا وإلى مزيد من النجاح والتألق!</textarea>
+        </label>
+        <div class="full" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="saveStudentBtn">حفظ الطالبة في القائمة</button>
+          <button type="button" class="btn-soft" id="applyBtn">تطبيق فقط</button>
+        </div>
+      </div>
+
+      <div class="student-list" id="studentList"></div>
+    </section>
+  </main>
 
   <script>
-    const STORAGE_KEY = "honor_envelopes_v2";
-    const THEMES = [
-      { name: "ذهبي كلاسيكي", primary: "#1e4e79", gold: "#c9a227", envelope: "#d9c3a3", textColor: "#1f2933" },
-      { name: "وردي ناعم", primary: "#8c3b5d", gold: "#d48ca6", envelope: "#f4dbe3", textColor: "#3b1d2a" },
-      { name: "كحلي ملكي", primary: "#162d55", gold: "#d4af37", envelope: "#2b4c7e", textColor: "#10203a" },
-      { name: "زمردي", primary: "#14532d", gold: "#c59b27", envelope: "#b7dfd0", textColor: "#103821" },
-      { name: "بنفسجي راقي", primary: "#4c1d95", gold: "#b794f4", envelope: "#e9d8fd", textColor: "#2e1065" }
-    ];
-
-    let students = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    let activeId = null;
-
+    const STORAGE_KEY = "simple_honor_envelope_v1";
+    let students = [];
     let styleState = {
       font: '"Cairo", system-ui, sans-serif',
-      seal: "★",
-      textColor: "#1f2933",
-      envelope: "#d9c3a3",
-      sealColor: "#c9a227",
-      primary: "#1e4e79"
+      seal: "♥",
+      textColor: "#2f241d",
+      envelope: "#c89b6e",
+      accent: "#8d4b3a"
     };
 
     const root = document.documentElement;
     const envelope = document.getElementById("envelope");
-    const toggleBtn = document.getElementById("toggleBtn");
+    const panel = document.getElementById("panel");
     const statusEl = document.getElementById("status");
 
     const vName = document.getElementById("vName");
@@ -451,23 +391,20 @@
     const styleSeal = document.getElementById("styleSeal");
     const styleTextColor = document.getElementById("styleTextColor");
     const styleEnvelope = document.getElementById("styleEnvelope");
-    const styleSealColor = document.getElementById("styleSealColor");
-    const stylePrimary = document.getElementById("stylePrimary");
+    const styleAccent = document.getElementById("styleAccent");
 
-    const form = document.getElementById("studentForm");
     const fName = document.getElementById("fName");
     const fSubject = document.getElementById("fSubject");
+    const fTeacher = document.getElementById("fTeacher");
     const fPhone = document.getElementById("fPhone");
     const fEmail = document.getElementById("fEmail");
-    const fTeacher = document.getElementById("fTeacher");
     const fMsg = document.getElementById("fMsg");
 
-    const studentsList = document.getElementById("studentsList");
-    const countEl = document.getElementById("count");
     const waLink = document.getElementById("waLink");
     const mailLink = document.getElementById("mailLink");
+    const studentList = document.getElementById("studentList");
 
-    function darkenHex(hex, amount = 22) {
+    function darkenHex(hex, amount = 26) {
       const n = parseInt(hex.replace("#", ""), 16);
       const r = Math.max(0, (n >> 16) - amount);
       const g = Math.max(0, ((n >> 8) & 255) - amount);
@@ -475,250 +412,164 @@
       return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
     }
 
-    function applyStyleState() {
+    function applyStyle() {
       root.style.setProperty("--font-family", styleState.font);
       root.style.setProperty("--text-color", styleState.textColor);
       root.style.setProperty("--envelope", styleState.envelope);
-      root.style.setProperty("--envelope-dark", darkenHex(styleState.envelope, 24));
-      root.style.setProperty("--gold", styleState.sealColor);
-      root.style.setProperty("--primary", styleState.primary);
+      root.style.setProperty("--envelope-dark", darkenHex(styleState.envelope, 28));
+      root.style.setProperty("--accent", styleState.accent);
       vSeal.textContent = styleState.seal;
 
       styleFont.value = styleState.font;
       styleSeal.value = styleState.seal;
       styleTextColor.value = styleState.textColor;
       styleEnvelope.value = styleState.envelope;
-      styleSealColor.value = styleState.sealColor;
-      stylePrimary.value = styleState.primary;
-
-      const current = students.find((s) => s.id === activeId);
-      if (current) updateShareLinks(current);
+      styleAccent.value = styleState.accent;
     }
 
-    function encodePayload(s) {
-      const json = JSON.stringify({
-        n: s.name, sub: s.subject, m: s.msg, t: s.teacher, style: styleState
-      });
-      return btoa(unescape(encodeURIComponent(json)));
+    function currentData() {
+      return {
+        name: fName.value.trim() || vName.textContent,
+        subject: fSubject.value.trim() || vSubject.textContent,
+        msg: fMsg.value.trim() || vMsg.textContent,
+        teacher: fTeacher.value.trim() || vTeacher.textContent,
+        phone: fPhone.value.trim(),
+        email: fEmail.value.trim()
+      };
     }
 
-    function decodePayload(b64) {
-      try {
-        return JSON.parse(decodeURIComponent(escape(atob(b64))));
-      } catch {
-        return null;
-      }
-    }
-
-    function getStudentLink(s) {
+    function buildLink(d) {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        n: d.name, sub: d.subject, m: d.msg, t: d.teacher, s: styleState
+      }))));
       const url = new URL(window.location.href);
       url.search = "";
-      url.searchParams.set("gift", encodePayload(s));
+      url.searchParams.set("gift", payload);
       return url.toString();
     }
 
-    function updateShareLinks(s) {
-      const link = getStudentLink(s);
-      const msg = `مبارك تفوقكِ يا ${s.name} 🌟 افتحي ظرف التهنئة:\n${link}`;
-      const cleanPhone = (s.phone || "").replace(/\D/g, "");
+    function updateLinks(d) {
+      const link = buildLink(d);
+      const text = `مبارك تفوقكِ يا ${d.name} افتحي ظرف التهنئة:\n${link}`;
+      const cleanPhone = (d.phone || "").replace(/\D/g, "");
       waLink.href = cleanPhone
-        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      mailLink.href = `mailto:${encodeURIComponent(s.email || "")}?subject=${encodeURIComponent(`ظرف التفوق - ${s.name}`)}&body=${encodeURIComponent(msg)}`;
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      mailLink.href = `mailto:${encodeURIComponent(d.email || "")}?subject=${encodeURIComponent("ظرف التفوق - " + d.name)}&body=${encodeURIComponent(text)}`;
     }
 
-    function renderPreview(s) {
-      vName.textContent = s.name || "الطالبة المتميزة";
-      vSubject.textContent = s.subject || "تهنئة تفوق";
-      vMsg.textContent = s.msg || "مبارك تفوقكِ!";
-      vTeacher.textContent = s.teacher || "معلمتكِ المحبة";
-      updateShareLinks(s);
-    }
-
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ students, styleState }));
+    function showCard(d) {
+      vName.textContent = d.name;
+      vSubject.textContent = d.subject;
+      vMsg.textContent = d.msg;
+      vTeacher.textContent = d.teacher;
+      updateLinks(d);
     }
 
     function setStatus(txt) {
       statusEl.textContent = txt;
-      setTimeout(() => { if (statusEl.textContent === txt) statusEl.textContent = ""; }, 2600);
+      setTimeout(() => { if (statusEl.textContent === txt) statusEl.textContent = ""; }, 2200);
     }
 
-    function spawnConfetti() {
-      const colors = [styleState.primary, styleState.sealColor, "#ef4444", "#10b981"];
-      for (let i = 0; i < 24; i++) {
-        const el = document.createElement("div");
-        el.className = "confetti-piece";
-        el.style.left = `${Math.random() * 100}vw`;
-        el.style.background = colors[i % colors.length];
-        el.style.animationDuration = `${1.4 + Math.random() * 1.4}s`;
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 3000);
-      }
-    }
-
-    function renderThemes() {
-      const bar = document.getElementById("themesBar");
-      THEMES.forEach((t) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "theme-chip";
-        btn.innerHTML = `<span class="swatch" style="background:${t.envelope}"></span>${t.name}`;
-        btn.addEventListener("click", () => {
-          styleState = { ...styleState, primary: t.primary, sealColor: t.gold, envelope: t.envelope, textColor: t.textColor };
-          applyStyleState();
-          save();
-        });
-        bar.appendChild(btn);
-      });
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ students, styleState }));
     }
 
     function renderList() {
-      countEl.textContent = students.length;
-      studentsList.innerHTML = "";
+      studentList.innerHTML = "";
       students.forEach((s) => {
-        const div = document.createElement("div");
-        div.className = "student-item" + (s.id === activeId ? " active" : "");
-        div.innerHTML = `
-          <div class="student-meta">
-            <strong>${s.name}</strong>
-            <span>${s.subject || ""} ${s.phone ? "• " + s.phone : ""} ${s.email ? "• " + s.email : ""}</span>
-          </div>
-          <div class="row-actions">
-            <button type="button" class="btn-soft" data-act="open" data-id="${s.id}">معاينة</button>
+        const row = document.createElement("div");
+        row.className = "student-row";
+        row.innerHTML = `
+          <span><strong>${s.name}</strong> — ${s.subject}</span>
+          <span style="display:flex;gap:6px;">
+            <button type="button" class="btn-soft" data-act="open" data-id="${s.id}">فتح</button>
             <button type="button" class="btn-soft" data-act="copy" data-id="${s.id}">نسخ الرابط</button>
-            <button type="button" class="btn-danger" data-act="del" data-id="${s.id}">حذف</button>
-          </div>
+            <button type="button" class="btn-soft" data-act="del" data-id="${s.id}">حذف</button>
+          </span>
         `;
-        studentsList.appendChild(div);
+        studentList.appendChild(row);
       });
     }
 
-    [styleFont, styleSeal, styleTextColor, styleEnvelope, styleSealColor, stylePrimary].forEach((el) => {
+    [styleFont, styleSeal, styleTextColor, styleEnvelope, styleAccent].forEach((el) => {
       el.addEventListener("input", () => {
         styleState.font = styleFont.value;
         styleState.seal = styleSeal.value;
         styleState.textColor = styleTextColor.value;
         styleState.envelope = styleEnvelope.value;
-        styleState.sealColor = styleSealColor.value;
-        styleState.primary = stylePrimary.value;
-        applyStyleState();
-        save();
+        styleState.accent = styleAccent.value;
+        applyStyle();
+        updateLinks(currentData());
+        saveAll();
       });
     });
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const item = {
-        id: activeId || String(Date.now()),
-        name: fName.value.trim(),
-        subject: fSubject.value.trim(),
-        phone: fPhone.value.trim(),
-        email: fEmail.value.trim(),
-        teacher: fTeacher.value.trim(),
-        msg: fMsg.value.trim()
-      };
-      const idx = students.findIndex((x) => x.id === item.id);
-      if (idx >= 0) students[idx] = item;
-      else students.unshift(item);
-      activeId = item.id;
-      save();
-      renderList();
-      renderPreview(item);
+    document.getElementById("toggleBtn").addEventListener("click", () => envelope.classList.toggle("open"));
+    envelope.addEventListener("click", () => envelope.classList.toggle("open"));
+    document.getElementById("panelBtn").addEventListener("click", () => panel.classList.toggle("show"));
+
+    document.getElementById("applyBtn").addEventListener("click", () => {
+      showCard(currentData());
       envelope.classList.add("open");
-      spawnConfetti();
-      setStatus("تم حفظ الظرف ✓");
+      setStatus("تم التحديث ✓");
     });
 
-    document.getElementById("resetFormBtn").addEventListener("click", () => {
-      activeId = null;
-      form.reset();
-      fSubject.value = "تفوق وتميز";
-      fTeacher.value = "معلمتكِ المحبة";
-      fMsg.value = "فخورة بتفوقكِ واجتهادكِ، وإلى مزيد من النجاح بإذن الله.";
+    document.getElementById("saveStudentBtn").addEventListener("click", () => {
+      const d = currentData();
+      const item = { id: String(Date.now()), ...d };
+      students.unshift(item);
+      saveAll();
       renderList();
+      showCard(item);
+      envelope.classList.add("open");
+      setStatus("تم حفظ الطالبة ✓");
     });
 
-    studentsList.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-act]");
-      if (!btn) return;
-      const { act, id } = btn.dataset;
-      const s = students.find((x) => x.id === id);
-      if (!s) return;
-
-      if (act === "open") {
-        activeId = id;
-        renderPreview(s);
-        renderList();
-        envelope.classList.add("open");
-        spawnConfetti();
-      } else if (act === "copy") {
-        await navigator.clipboard.writeText(getStudentLink(s));
-        setStatus(`تم نسخ رابط ${s.name} ✓`);
-      } else if (act === "del") {
-        students = students.filter((x) => x.id !== id);
-        if (activeId === id) activeId = students[0]?.id || null;
-        save();
-        renderList();
-      }
-    });
-
-    document.getElementById("copyStudentLink").addEventListener("click", async () => {
-      const s = students.find((x) => x.id === activeId);
-      if (!s) return setStatus("اختاري طالبة أولًا");
-      await navigator.clipboard.writeText(getStudentLink(s));
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(buildLink(currentData()));
       setStatus("تم نسخ الرابط ✓");
     });
 
-    document.getElementById("sampleBtn").addEventListener("click", () => {
-      const samples = [
-        { id: "s1", name: "ليان القحطاني", subject: "المركز الأول", phone: "", email: "", teacher: "معلمتكِ المحبة", msg: "تألقكِ يرفع الرأس، استمري في هذا العطاء." },
-        { id: "s2", name: "جنى الغامدي", subject: "تفوق في العلوم", phone: "", email: "", teacher: "معلمتكِ المحبة", msg: "شغفكِ بالمعرفة يصنع الفرق، مبارك التميز." }
-      ];
-      students = [...samples, ...students.filter((x) => !["s1", "s2"].includes(x.id))];
-      activeId = samples[0].id;
-      save();
-      renderList();
-      renderPreview(samples[0]);
-      setStatus("تمت إضافة أمثلة ✓");
+    studentList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      const s = students.find((x) => x.id === btn.dataset.id);
+      if (!s) return;
+      if (btn.dataset.act === "open") {
+        fName.value = s.name; fSubject.value = s.subject; fTeacher.value = s.teacher;
+        fPhone.value = s.phone || ""; fEmail.value = s.email || ""; fMsg.value = s.msg;
+        showCard(s);
+        envelope.classList.add("open");
+      } else if (btn.dataset.act === "copy") {
+        await navigator.clipboard.writeText(buildLink(s));
+        setStatus("تم نسخ رابط " + s.name);
+      } else if (btn.dataset.act === "del") {
+        students = students.filter((x) => x.id !== s.id);
+        saveAll();
+        renderList();
+      }
     });
-
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(students, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "honor-envelopes.json";
-      a.click();
-    });
-
-    function toggleEnvelope() {
-      envelope.classList.toggle("open");
-      if (envelope.classList.contains("open")) spawnConfetti();
-    }
-
-    envelope.addEventListener("click", toggleEnvelope);
-    toggleBtn.addEventListener("click", toggleEnvelope);
-
-    renderThemes();
 
     const params = new URLSearchParams(window.location.search);
-    const decoded = params.get("gift") ? decodePayload(params.get("gift")) : null;
-
-    if (decoded) {
-      document.body.classList.add("student-mode");
-      document.getElementById("subtitle").textContent = "تهنئة خاصة لكِ";
-      if (decoded.style) styleState = { ...styleState, ...decoded.style };
-      applyStyleState();
-      renderPreview({ name: decoded.n, subject: decoded.sub, msg: decoded.m, teacher: decoded.t });
+    if (params.get("gift")) {
+      try {
+        const d = JSON.parse(decodeURIComponent(escape(atob(params.get("gift")))));
+        document.body.classList.add("student-mode");
+        document.getElementById("subtitle").textContent = "تهنئة خاصة لكِ";
+        if (d.s) styleState = { ...styleState, ...d.s };
+        applyStyle();
+        showCard({ name: d.n, subject: d.sub, msg: d.m, teacher: d.t });
+      } catch {}
     } else {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (saved?.styleState) styleState = { ...styleState, ...saved.styleState };
-      applyStyleState();
-      if (students.length) {
-        activeId = students[0].id;
-        renderPreview(students[0]);
+      if (saved) {
+        if (saved.styleState) styleState = { ...styleState, ...saved.styleState };
+        if (Array.isArray(saved.students)) students = saved.students;
       }
+      applyStyle();
       renderList();
+      updateLinks(currentData());
     }
   </script>
 </body>

@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أظرف التفوق للطالبات</title>
+  <!-- خط تجوال العربي الأنيق -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger-bg: #fee2e2;
+      --danger-ink: #991b1b;
+
+      /* متغيرات تصميم الظرف (قابلة للتغيير ديناميكياً) */
+      --env-main: #d9c3a3;
+      --env-dark: #c4ab87;
+      --env-light: #e7d6bd;
+      --seal-color: #c9a227;
+      --accent-color: #1e4e79;
+      --paper-bg: #fffdf8;
+      --paper-border: #c9a227;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffffff 0%, var(--bg) 100%);
+      font-family: "Tajawal", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      padding: 20px 16px 56px;
+      overflow-x: hidden;
+    }
+
+    /* لوحة النثار الاحتفالي */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 22px;
+    }
+
+    header {
+      text-align: center;
+      padding: 6px 0 4px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      color: var(--accent-color);
+      font-size: 2rem;
+      font-weight: 800;
+      transition: color 0.3s ease;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(310px, 450px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* منصة عرض الظرف */
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      position: sticky;
+      top: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .stage {
+        position: static;
+      }
+    }
+
+    .stage-hint {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      cursor: pointer;
+      perspective: 1400px;
+      outline: none;
+      margin: 8px auto 0;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrap:hover {
+      transform: translateY(-3px);
+    }
+
+    .envelope-wrap:focus-visible .envelope {
+      box-shadow: 0 0 0 4px rgba(30, 78, 121, 0.25), 0 18px 40px rgba(15, 23, 42, 0.16);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: var(--env-main);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      transition: background-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* أنماط خلفية الظرف الخارجي */
+    .envelope.pattern-dots,
+    .envelope.pattern-dots .pocket,
+    .envelope.pattern-dots .flap {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+
+    .envelope.pattern-stripes,
+    .envelope.pattern-stripes .pocket,
+    .envelope.pattern-stripes .flap {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.08) 6px,
+        transparent 6px,
+        transparent 14px
+      );
+    }
+
+    /* غطاء الظرف العلوي */
+    .flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 60%;
+      background-color: var(--env-dark);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, z-index 0.1s ease 0.22s;
+      z-index: 3;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.14));
+    }
+
+    /* الجيب السفلي للظرف */
+    .pocket {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 66%;
+      background-color: var(--env-light);
+      background-blend-mode: overlay;
+      clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+      z-index: 2;
+      transition: background-color 0.35s ease;
+    }
+
+    /* الختم الشمعي المجسم */
+    .seal {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: var(--seal-color);
+      background-image: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45), transparent 55%),
+                        radial-gradient(circle at 75% 80%, rgba(0, 0, 0, 0.28), transparent 55%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.26),
+        inset 0 2px 5px rgba(255, 255, 255, 0.4),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+      border: 3px solid rgba(255, 255, 255, 0.48);
+      z-index: 4;
+      transition: opacity 0.35s ease, transform 0.35s ease, background-color 0.35s ease;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* بطاقة التهنئة الداخلية */
+    .letter {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 7%;
+      height: 86%;
+      background: var(--paper-bg);
+      border-radius: 12px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      transform: translateY(58%);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, height 0.6s ease 0.18s;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* أنماط إطار البطاقة الداخلية */
+    .letter.frame-double {
+      border: 4px double var(--seal-color);
+      outline: 1px solid rgba(0, 0, 0, 0.06);
+      outline-offset: -8px;
+    }
+
+    .letter.frame-simple {
+      border: 2px solid var(--accent-color);
+    }
+
+    .letter.frame-ornate {
+      border: 3px solid var(--seal-color);
+      box-shadow: inset 0 0 0 5px var(--paper-bg), inset 0 0 0 7px var(--accent-color), 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    .badge {
+      display: inline-block;
+      margin: 0 auto;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--accent-color);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .letter h2 {
+      margin: 2px 0 0;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-color);
+      transition: color 0.3s ease;
+    }
+
+    .letter p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #334155;
+    }
+
+    .signature {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--seal-color);
+      font-size: 0.9rem;
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    /* حالة فتح الظرف */
+    .envelope-wrap.open .flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope-wrap.open .seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.55);
+      pointer-events: none;
+    }
+
+    .envelope-wrap.open .envelope {
+      overflow: visible;
+    }
+
+    .envelope-wrap.open .letter {
+      transform: translateY(-22%);
+      height: 106%;
+      z-index: 5;
+      box-shadow: 0 20px 42px rgba(15, 23, 42, 0.18);
+    }
+
+    /* لوحة التحكم (المعلمة) */
+    .controls-col {
+      display: grid;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* قوالب الألوان الجاهزة */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .themes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .theme-btn {
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent-color);
+      background: #fff;
+    }
+
+    .theme-btn.active {
+      border-color: var(--accent-color);
+      background: #f0f6fc;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    }
+
+    /* منتقي الألوان والاختيارات */
+    .custom-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .custom-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .color-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+
+    .color-box input[type="color"] {
+      width: 34px;
+      height: 28px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-color);
+      color: #fff;
+      border-color: var(--accent-color);
+    }
+
+    .seal-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seal-icon-btn.active {
+      border: 2px solid var(--seal-color);
+      background: #fffbeb;
+      transform: scale(1.08);
+    }
+
+    .sub-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* نموذج الطالبات */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.field {
+      display: grid;
+      gap: 5px;
+      font-size: 0.85rem;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    label.field input,
+    label.field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    label.field input:focus,
+    label.field textarea:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(30, 78, 121, 0.12);
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    /* الأزرار */
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    button.btn,
+    a.btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button.btn:active,
+    a.btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-gold {
+      background: var(--seal-color);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .btn-soft {
+      background: #e8eef5;
+      color: #1e293b;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+    }
+
+    /* قائمة الطالبات */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .student-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .student-item.active {
+      border-color: var(--accent-color);
+      background: #f0f6fc;
+    }
+
+    .student-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .student-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .student-meta strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    .student-meta span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .row-actions button {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    /* شريط الإشعارات */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* وضع الطالبة المستقل */
+    body.student-mode .controls-col,
+    body.student-mode #teacherActions {
+      display: none;
+    }
+
+    body.student-mode .layout {
+      grid-template-columns: minmax(310px, 520px);
+      justify-content: center;
+    }
+
+    body.student-mode .stage {
+      position: static;
+      padding: 32px 26px;
+    }
+  </style>
+</head>
+<body>
+  <!-- لوحة الاحتفال (Confetti) -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app">
+    <header>
+      <h1>أظرف التفوق</h1>
+      <p id="subtitle">صمّمي شكل الظرف وألوانه، وأرسلي رابطاً خاصاً ومميزاً لكل طالبة</p>
+    </header>
+
+    <div class="layout">
+      <!-- منصة الظرف التفاعلي -->
+      <section class="stage">
+        <p class="stage-hint">اضغطي على الظرف أو الختم الشمعي لفتح التهنئة</p>
+
+        <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="فتح أو إغلاق ظرف التفوق" aria-expanded="false">
+          <div class="envelope" id="envelopeEl">
+            <div class="flap"></div>
+            <div class="letter frame-double" id="letterEl">
+              <span class="badge" id="vSubject">تهنئة تفوق</span>
+              <h2 id="vName">الطالبة المتميزة</h2>
+              <p id="vMsg">مبارك تفوقكِ واجتهادكِ الرائع! فخورة بكِ وبعزيمتكِ.</p>
+              <div class="signature" id="vTeacher">معلمتكِ المحبة</div>
+            </div>
+            <div class="pocket"></div>
+            <div class="seal" id="sealEl" aria-hidden="true">★</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="toggleBtn">فتح / إغلاق الظرف</button>
+        </div>
+
+        <div class="actions" id="teacherActions">
+          <button type="button" class="btn btn-soft" id="copyStudentLink">نسخ رابط الطالبة</button>
+          <a class="btn btn-gold" id="waLink" target="_blank" rel="noopener">إرسال واتساب</a>
+          <a class="btn btn-soft" id="mailLink">إرسال بريد</a>
+        </div>
+      </section>
+
+      <!-- عمود المعلمة: تخصيص الشكل + إدارة الطالبات -->
+      <div class="controls-col">
+        <!-- قسم تخصيص مظهر الظرف الخارجي -->
+        <section class="panel">
+          <h2 class="panel-title">تخصيص شكل الظرف وألوانه</h2>
+
+          <div>
+            <span class="sub-label">قوالب جاهزة بنقرة واحدة:</span>
+            <div class="themes-grid" id="themesGrid"></div>
+          </div>
+
+          <div class="custom-row">
+            <div class="color-box">
+              <span>لون الظرف</span>
+              <input type="color" id="cEnv" value="#d9c3a3" aria-label="لون الظرف الخارجي" />
+            </div>
+            <div class="color-box">
+              <span>لون الختم</span>
+              <input type="color" id="cSeal" value="#c9a227" aria-label="لون الختم الشمعي" />
+            </div>
+            <div class="color-box">
+              <span>لون الإطار</span>
+              <input type="color" id="cAccent" value="#1e4e79" aria-label="لون الإطار والعنوان" />
+            </div>
+          </div>
+
+          <div>
+            <span class="sub-label">أيقونة الختم الشمعي:</span>
+            <div class="chip-group" id="sealIconsGroup"></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+            <div>
+              <span class="sub-label">نمط الظرف الخارجي:</span>
+              <div class="chip-group" id="patternsGroup">
+                <button type="button" class="chip-btn active" data-pattern="solid">سادة ناعم</button>
+                <button type="button" class="chip-btn" data-pattern="dots">منقط أنيق</button>
+                <button type="button" class="chip-btn" data-pattern="stripes">خطوط مائلة</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="sub-label">إطار البطاقة الداخلية:</span>
+              <div class="chip-group" id="framesGroup">
+                <button type="button" class="chip-btn active" data-frame="double">ذهبي مزدوج</button>
+                <button type="button" class="chip-btn" data-frame="simple">بسيط ناعم</button>
+                <button type="button" class="chip-btn" data-frame="ornate">مزخرف</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- قسم إدارة قائمة الطالبات -->
+        <section class="panel">
+          <h2 class="panel-title">إضافة / تعديل ظرف طالبة</h2>
+          <form id="studentForm" class="form-grid">
+            <label class="field">اسم الطالبة
+              <input type="text" id="fName" required placeholder="مثال: سارة أحمد" />
+            </label>
+            <label class="field">المادة / التميز
+              <input type="text" id="fSubject" value="تفوق وتميز" />
+            </label>
+            <label class="field">رقم الجوال للواتساب
+              <input type="text" id="fPhone" placeholder="9665xxxxxxxx" />
+            </label>
+            <label class="field">البريد الإلكتروني
+              <input type="email" id="fEmail" placeholder="parent@example.com" />
+            </label>
+            <label class="field full">توقيع المعلمة / المدرسة
+              <input type="text" id="fTeacher" value="معلمتكِ المحبة" />
+            </label>
+            <label class="field full">رسالة التهنئة
+              <textarea id="fMsg" rows="2">فخورة بتفوقكِ واجتهادكِ، وإلى مزيد من النجاح بإذن الله.</textarea>
+            </label>
+            <div class="full" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">حفظ الظرف بالتصميم الحالي</button>
+              <button type="button" class="btn btn-soft" id="resetFormBtn">إضافة طالبة جديدة</button>
+            </div>
+          </form>
+
+          <div class="list-header">
+            <strong>قائمة الطالبات (<span id="count">0</span>)</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft" id="exportBtn">تصدير JSON</button>
+              <button type="button" class="btn btn-soft" id="sampleBtn">إضافة أمثلة</button>
+            </div>
+          </div>
+
+          <div class="list" id="studentsList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "honor_envelopes_v2";
+    const THEMES = [
+      { id: "classic", name: "كلاسيكي ذهبي", env: "#d9c3a3", seal: "#c9a227", accent: "#1e4e79" },
+      { id: "royal", name: "كحلي ملكي", env: "#1e3a5f", seal: "#d4af37", accent: "#1e3a5f" },
+      { id: "blush", name: "وردي ناعم", env: "#e8b4bc", seal: "#b76e79", accent: "#8c4351" },
+      { id: "emerald", name: "أخضر زمردي", env: "#1e5f4d", seal: "#d4af37", accent: "#184e3f" },
+      { id: "purple", name: "بنفسجي راقي", env: "#6d597a", seal: "#c9a227", accent: "#503b5c" },
+      { id: "sky", name: "سماوي هادئ", env: "#8ecae6", seal: "#023047", accent: "#0d4f6e" }
+    ];
+    const SEAL_ICONS = ["★", "♥", "👑", "🎓", "🌸", "🏅"];
+
+    let students = [];
+    let activeId = null;
+    let toastTimer;
+
+    // إعدادات التصميم الحالية
+    let currentStyle = {
+      themeId: "classic",
+      env: "#d9c3a3",
+      seal: "#c9a227",
+      accent: "#1e4e79",
+      icon: "★",
+      pattern: "solid",
+      frame: "double"
+    };
+
+    try {
+      students = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!Array.isArray(students)) students = [];
+    } catch {
+      students = [];
+    }
+
+    // عناصر الواجهة
+    const root = document.documentElement;
+    const envelopeWrap = document.getElementById("envelopeWrap");
+    const envelopeEl = document.getElementById("envelopeEl");
+    const letterEl = document.getElementById("letterEl");
+    const sealEl = document.getElementById("sealEl");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const toast = document.getElementById("toast");
+
+    const vName = document.getElementById("vName");
+    const vSubject = document.getElementById("vSubject");
+    const vMsg = document.getElementById("vMsg");
+    const vTeacher = document.getElementById("vTeacher");
+
+    const cEnv = document.getElementById("cEnv");
+    const cSeal = document.getElementById("cSeal");
+    const cAccent = document.getElementById("cAccent");
+    const themesGrid = document.getElementById("themesGrid");
+    const sealIconsGroup = document.getElementById("sealIconsGroup");
+    const patternsGroup = document.getElementById("patternsGroup");
+    const framesGroup = document.getElementById("framesGroup");
+
+    const form = document.getElementById("studentForm");
+    const fName = document.getElementById("fName");
+    const fSubject = document.getElementById("fSubject");
+    const fPhone = document.getElementById("fPhone");
+    const fEmail = document.getElementById("fEmail");
+    const fTeacher = document.getElementById("fTeacher");
+    const fMsg = document.getElementById("fMsg");
+
+    const studentsList = document.getElementById("studentsList");
+    const countEl = document.getElementById("count");
+    const waLink = document.getElementById("waLink");
+    const mailLink = document.getElementById("mailLink");
+
+    // تفتيح أو تغميق لون Hex لدرجات الظرف
+    function shadeColor(hex, percent) {
+      let num = parseInt(hex.replace("#", ""), 16);
+      let r = Math.min(255, Math.max(0, (num >> 16) + Math.round(2.55 * percent)));
+      let g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + Math.round(2.55 * percent)));
+      let b = Math.min(255, Math.max(0, (num & 0x0000ff) + Math.round(2.55 * percent)));
+      return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+    }
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+      } catch (err) {
+        console.error("تعذر الحفظ المحلي:", err);
+      }
+    }
+
+    function copyText(text) {
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(temp);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    // تطبيق إعدادات التصميم على الظرف وعناصر التحكم
+    function applyStyle(style) {
+      currentStyle = { ...currentStyle, ...style };
+      root.style.setProperty("--env-main", currentStyle.env);
+      root.style.setProperty("--env-dark", shadeColor(currentStyle.env, -12));
+      root.style.setProperty("--env-light", shadeColor(currentStyle.env, 10));
+      root.style.setProperty("--seal-color", currentStyle.seal);
+      root.style.setProperty("--accent-color", currentStyle.accent);
+
+      sealEl.textContent = currentStyle.icon || "★";
+
+      envelopeEl.classList.remove("pattern-solid", "pattern-dots", "pattern-stripes");
+      envelopeEl.classList.add(`pattern-${currentStyle.pattern || "solid"}`);
+
+      letterEl.classList.remove("frame-double", "frame-simple", "frame-ornate");
+      letterEl.classList.add(`frame-${currentStyle.frame || "double"}`);
+
+      cEnv.value = currentStyle.env;
+      cSeal.value = currentStyle.seal;
+      cAccent.value = currentStyle.accent;
+
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === currentStyle.themeId);
+      });
+      document.querySelectorAll(".seal-icon-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.icon === currentStyle.icon);
+      });
+      patternsGroup.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.pattern === currentStyle.pattern);
+      });
+      framesGroup.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.frame === currentStyle.frame);
+      });
+
+      const activeStudent = students.find((x) => x.id === activeId);
+      if (activeStudent) updateShareLinks(activeStudent);
+    }
+
+    // بناء أزرار القوالب وأيقونات الختم
+    function initCustomizerUI() {
+      themesGrid.innerHTML = THEMES.map(
+        (t) => `
+        <button type="button" class="theme-btn" data-theme="${t.id}">
+          <span class="swatch" style="background:${t.env};border-color:${t.seal};"></span>
+          <span>${t.name}</span>
+        </button>`
+      ).join("");
+
+      sealIconsGroup.innerHTML = SEAL_ICONS.map(
+        (icon) => `<button type="button" class="seal-icon-btn" data-icon="${icon}">${icon}</button>`
+      ).join("");
+
+      themesGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".theme-btn");
+        if (!btn) return;
+        const theme = THEMES.find((t) => t.id === btn.dataset.theme);
+        if (theme) applyStyle({ themeId: theme.id, env: theme.env, seal: theme.seal, accent: theme.accent });
+      });
+
+      [cEnv, cSeal, cAccent].forEach((input) => {
+        input.addEventListener("input", () => {
+          applyStyle({ themeId: "custom", env: cEnv.value, seal: cSeal.value, accent: cAccent.value });
+        });
+      });
+
+      sealIconsGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".seal-icon-btn");
+        if (btn) applyStyle({ icon: btn.dataset.icon });
+      });
+
+      patternsGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip-btn");
+        if (btn) applyStyle({ pattern: btn.dataset.pattern });
+      });
+
+      framesGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip-btn");
+        if (btn) applyStyle({ frame: btn.dataset.frame });
+      });
+    }
+
+    // ترميز وفك ترميز الرابط المخصص متضمناً التصميم
+    function encodePayload(s) {
+      const style = s.style || currentStyle;
+      const json = JSON.stringify({
+        n: s.name,
+        sub: s.subject,
+        m: s.msg,
+        t: s.teacher,
+        st: {
+          e: style.env,
+          s: style.seal,
+          a: style.accent,
+          i: style.icon,
+          p: style.pattern,
+          f: style.frame
+        }
+      });
+      return btoa(unescape(encodeURIComponent(json)));
+    }
+
+    function decodePayload(b64) {
+      try {
+        return JSON.parse(decodeURIComponent(escape(atob(b64))));
+      } catch {
+        return null;
+      }
+    }
+
+    function getStudentLink(s) {
+      const url = new URL(window.location.href);
+      url.search = "";
+      url.searchParams.set("gift", encodePayload(s));
+      return url.toString();
+    }
+
+    function updateShareLinks(s) {
+      const link = getStudentLink({ ...s, style: s.style || currentStyle });
+      const text = `مبارك تفوقكِ يا ${s.name} 🌟 افتحي ظرف التهنئة الخاص بكِ من هنا:\n${link}`;
+      const cleanPhone = (s.phone || "").replace(/\D/g, "");
+      waLink.href = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+      const subjectMail = encodeURIComponent(`ظرف التفوق - ${s.name}`);
+      const bodyMail = encodeURIComponent(text);
+      mailLink.href = `mailto:${encodeURIComponent(s.email || "")}?subject=${subjectMail}&body=${bodyMail}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPreview(s) {
+      vName.textContent = s.name || "الطالبة المتميزة";
+      vSubject.textContent = s.subject || "تهنئة تفوق";
+      vMsg.textContent = s.msg || "مبارك تفوقكِ واجتهادكِ الرائع!";
+      vTeacher.textContent = s.teacher || "معلمتكِ المحبة";
+      if (s.style) applyStyle(s.style);
+      updateShareLinks(s);
+    }
+
+    function renderList() {
+      countEl.textContent = students.length;
+      studentsList.innerHTML = "";
+      if (!students.length) {
+        studentsList.innerHTML = `<div class="empty-state">لا توجد طالبات بعد. أضيفي طالبة من النموذج أو اضغطي «إضافة أمثلة».</div>`;
+        return;
+      }
+
+      students.forEach((s) => {
+        const dotColor = s.style?.env || currentStyle.env;
+        const details = [s.subject, s.email, s.phone].filter(Boolean).map(escapeHtml).join(" • ");
+        const div = document.createElement("div");
+        div.className = "student-item" + (s.id === activeId ? " active" : "");
+        div.innerHTML = `
+          <div class="student-meta">
+            <span class="student-dot" style="background:${dotColor};"></span>
+            <div>
+              <strong>${escapeHtml(s.name)}</strong>
+              <span>${details || "لا توجد بيانات إضافية"}</span>
+            </div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-soft" data-act="open" data-id="${escapeHtml(s.id)}">معاينة</button>
+            <button type="button" class="btn btn-soft" data-act="copy" data-id="${escapeHtml(s.id)}">نسخ الرابط</button>
+            <button type="button" class="btn btn-danger" data-act="del" data-id="${escapeHtml(s.id)}">حذف</button>
+          </div>
+        `;
+        studentsList.appendChild(div);
+      });
+    }
+
+    function selectStudent(id, openCard = false) {
+      const s = students.find((x) => x.id === id);
+      if (!s) return;
+      activeId = s.id;
+      fName.value = s.name || "";
+      fSubject.value = s.subject || "تفوق وتميز";
+      fPhone.value = s.phone || "";
+      fEmail.value = s.email || "";
+      fTeacher.value = s.teacher || "معلمتكِ المحبة";
+      fMsg.value = s.msg || "";
+      renderPreview(s);
+      renderList();
+      if (openCard) openEnvelope();
+    }
+
+    // حفظ / تحديث طالبة بالتصميم الحالي
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const item = {
+        id: activeId || String(Date.now()),
+        name: fName.value.trim(),
+        subject: fSubject.value.trim(),
+        phone: fPhone.value.trim(),
+        email: fEmail.value.trim(),
+        teacher: fTeacher.value.trim(),
+        msg: fMsg.value.trim(),
+        style: { ...currentStyle }
+      };
+      const idx = students.findIndex((x) => x.id === item.id);
+      if (idx >= 0) {
+        students[idx] = item;
+        showToast(`تم تحديث ظرف ${item.name} بالتصميم الحالي ✓`);
+      } else {
+        students.unshift(item);
+        showToast(`تم حفظ ظرف ${item.name} ✓`);
+      }
+      activeId = item.id;
+      save();
+      renderList();
+      renderPreview(item);
+      openEnvelope();
+    });
+
+    document.getElementById("resetFormBtn").addEventListener("click", () => {
+      activeId = null;
+      form.reset();
+      fSubject.value = "تفوق وتميز";
+      fTeacher.value = "معلمتكِ المحبة";
+      fMsg.value = "فخورة بتفوقكِ واجتهادكِ، وإلى مزيد من النجاح بإذن الله.";
+      renderList();
+      fName.focus();
+    });
+
+    studentsList.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      const { act, id } = btn.dataset;
+      const s = students.find((x) => x.id === id);
+      if (!s) return;
+
+      if (act === "open") {
+        selectStudent(id, true);
+      } else if (act === "copy") {
+        const ok = copyText(getStudentLink(s));
+        showToast(ok ? `تم نسخ رابط ${s.name} ✓` : "تعذر نسخ الرابط");
+      } else if (act === "del") {
+        students = students.filter((x) => x.id !== id);
+        if (activeId === id) {
+          activeId = students[0]?.id || null;
+          if (activeId) selectStudent(activeId);
+        }
+        save();
+        renderList();
+        showToast("تم حذف الطالبة");
+      }
+    });
+
+    document.getElementById("copyStudentLink").addEventListener("click", () => {
+      const s = students.find((x) => x.id === activeId);
+      if (!s) return showToast("اختاري أو احفظي طالبة أولًا");
+      const ok = copyText(getStudentLink({ ...s, style: currentStyle }));
+      showToast(ok ? "تم نسخ الرابط المخصص بالتصميم ✓" : "تعذر نسخ الرابط");
+    });
+
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      const samples = [
+        {
+          id: "sample-1",
+          name: "ليان القحطاني",
+          subject: "المركز الأول",
+          phone: "966500000001",
+          email: "layan@example.com",
+          teacher: "معلمتكِ المحبة",
+          msg: "تألقكِ يرفع الرأس، استمري في هذا العطاء والإبداع.",
+          style: { themeId: "royal", env: "#1e3a5f", seal: "#d4af37", accent: "#1e3a5f", icon: "👑", pattern: "dots", frame: "ornate" }
+        },
+        {
+          id: "sample-2",
+          name: "جنى الغامدي",
+          subject: "تفوق في العلوم",
+          phone: "966500000002",
+          email: "jana@example.com",
+          teacher: "معلمتكِ المحبة",
+          msg: "شغفكِ بالمعرفة يصنع الفرق، مبارك لكِ هذا التميز.",
+          style: { themeId: "blush", env: "#e8b4bc", seal: "#b76e79", accent: "#8c4351", icon: "🌸", pattern: "stripes", frame: "double" }
+        }
+      ];
+      students = [...samples, ...students.filter((x) => !["sample-1", "sample-2"].includes(x.id))];
+      save();
+      selectStudent(samples[0].id, true);
+      showToast("تمت إضافة أمثلة بتصاميم متنوعة ✓");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      if (!students.length) return showToast("القائمة فارغة حاليًا");
+      const blob = new Blob([JSON.stringify(students, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "honor-envelopes.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("تم تصدير ملف JSON ✓");
+    });
+
+    // نثار احتفالي خفيف (Confetti) عبر Canvas
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = [currentStyle.seal, currentStyle.accent, "#f59e0b", "#ffffff", "#e11d48"];
+      const rect = envelopeWrap.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+
+      for (let i = 0; i < 65; i++) {
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: (Math.random() - 0.5) * 10,
+          vy: (Math.random() - 1.2) * 11,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 100
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles = confettiParticles.filter((p) => p.life > 0);
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.rotation += p.vRot;
+        p.life -= 1.2;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.life / 100);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      if (confettiParticles.length) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    // فتح / إغلاق الظرف
+    function openEnvelope() {
+      const wasOpen = envelopeWrap.classList.contains("open");
+      envelopeWrap.classList.add("open");
+      envelopeWrap.setAttribute("aria-expanded", "true");
+      if (!wasOpen) launchConfetti();
+    }
+
+    function toggleEnvelope() {
+      const isOpen = envelopeWrap.classList.toggle("open");
+      envelopeWrap.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) launchConfetti();
+    }
+
+    envelopeWrap.addEventListener("click", toggleEnvelope);
+    toggleBtn.addEventListener("click", toggleEnvelope);
+    envelopeWrap.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleEnvelope();
+      }
+    });
+
+    // التشغيل الأولي
+    initCustomizerUI();
+    applyStyle(currentStyle);
+
+    const params = new URLSearchParams(window.location.search);
+    const decoded = params.get("gift") ? decodePayload(params.get("gift")) : null;
+    if (decoded) {
+      document.body.classList.add("student-mode");
+      document.getElementById("subtitle").textContent = "تهنئة خاصة لكِ";
+      const st = decoded.st
+        ? {
+            themeId: "custom",
+            env: decoded.st.e || "#d9c3a3",
+            seal: decoded.st.s || "#c9a227",
+            accent: decoded.st.a || "#1e4e79",
+            icon: decoded.st.i || "★",
+            pattern: decoded.st.p || "solid",
+            frame: decoded.st.f || "double"
+          }
+        : currentStyle;
+      renderPreview({ name: decoded.n, subject: decoded.sub, msg: decoded.m, teacher: decoded.t, style: st });
+    } else if (students.length) {
+      selectStudent(students[0].id);
+    } else {
+      renderList();
+    }
+  </script>
+</body>
+</html>
